@@ -1,12 +1,20 @@
-// Smoke test for the menu app (lib/main.dart). Run it with: flutter test
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lesson_08_widgets/main.dart';
 
 void main() {
-  testWidgets('menu shows the title and the first demo', (WidgetTester tester) async {
-    await tester.pumpWidget(const MenuApp());
+  testWidgets('Hotel Reservation App displays the booking form',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
 
-    expect(find.text('Lab 06 Lesson 08: slide demos'), findsOneWidget);
-    expect(find.text('TextField: controller, decoration, keyboard, password'), findsOneWidget);
+    await tester.pumpWidget(const HotelReservationApp());
+
+    expect(find.text('StayEase Reservations'), findsOneWidget);
+    expect(find.text('Guest Information'), findsOneWidget);
+    expect(find.text('Reserve a Room'), findsOneWidget);
+
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 }

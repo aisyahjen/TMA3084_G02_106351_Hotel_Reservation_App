@@ -1,17 +1,57 @@
-# lesson_08_widgets
+﻿# StayEase Hotel Reservation App
 
-A new Flutter project.
+[![Flutter CI](https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App/actions/workflows/ci.yml/badge.svg)](https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App/actions/workflows/ci.yml)
+
+A Flutter-based hotel reservation prototype developed for TMA3084 Software Engineering Laboratory, Lab 06 (Lesson 08).
+
+## Features
+- Guest name and phone number validation
+- Check-in date selection
+- Animated guest counter
+- Room type selection
+- Optional breakfast selection
+- Hotel policy acceptance
+- Available room listings
+- Reservation confirmation
+
+## Technologies Used
+- Flutter
+- Dart
+- Material 3
+- Flutter Widget Testing
+- GitHub Actions
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Clone the repository:
 
-A few resources to get you started if this is your first Flutter project:
+    git clone https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App.git
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Install dependencies:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    flutter pub get
+
+Run the application:
+
+    flutter run
+
+## Testing
+
+Run all tests:
+
+    flutter test
+
+Run tests with coverage:
+
+    flutter test --coverage
+
+Check code quality:
+
+    flutter analyze
+
+## Project Information
+- Course: TMA3084 Software Engineering Laboratory
+- Lab: Lab 06 - Lesson 08
+- Group: G02
+- Student: Siti Aisyah binti Sabeki
+- Matrix Number: 106351
