@@ -1,10 +1,12 @@
-﻿# StayEase Hotel Reservation App
+﻿
+# StayEase Hotel Reservation App
 
 [![Flutter CI](https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App/actions/workflows/ci.yml/badge.svg)](https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App/actions/workflows/ci.yml)
 
 A Flutter-based hotel reservation prototype developed for TMA3084 Software Engineering Laboratory, Lab 06 (Lesson 08).
 
 ## Features
+
 - Guest name and phone number validation
 - Check-in date selection
 - Animated guest counter
@@ -15,6 +17,7 @@ A Flutter-based hotel reservation prototype developed for TMA3084 Software Engin
 - Reservation confirmation
 
 ## Technologies Used
+
 - Flutter
 - Dart
 - Material 3
@@ -25,31 +28,44 @@ A Flutter-based hotel reservation prototype developed for TMA3084 Software Engin
 
 Clone the repository:
 
-    git clone https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App.git
+```bash
+git clone https://github.com/aisyahjen/TMA3084_G02_106351_Hotel_Reservation_App.git
+```
 
 Install dependencies:
 
-    flutter pub get
+```bash
+flutter pub get
+```
 
 Run the application:
 
-    flutter run
+```bash
+flutter run
+```
 
 ## Testing
 
 Run all tests:
 
-    flutter test
+```bash
+flutter test
+```
 
 Run tests with coverage:
 
-    flutter test --coverage
+```bash
+flutter test --coverage
+```
 
 Check code quality:
 
-    flutter analyze
+```bash
+flutter analyze
+```
 
 ## Project Information
+
 - Course: TMA3084 Software Engineering Laboratory
 - Lab: Lab 06 - Lesson 08
 - Group: G02
