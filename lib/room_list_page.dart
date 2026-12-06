@@ -8,6 +8,7 @@ class RoomListPage extends StatelessWidget {
   final String guestName;
   final String phone;
   final DateTime checkInDate;
+  final DateTime checkOutDate;
   final int guestCount;
   final RoomType roomType;
   final bool breakfastIncluded;
@@ -17,6 +18,7 @@ class RoomListPage extends StatelessWidget {
     required this.guestName,
     required this.phone,
     required this.checkInDate,
+    required this.checkOutDate,
     required this.guestCount,
     required this.roomType,
     required this.breakfastIncluded,
@@ -76,6 +78,10 @@ class RoomListPage extends StatelessWidget {
                   _summaryText(
                     'Check-in',
                     '${checkInDate.day}/${checkInDate.month}/${checkInDate.year}',
+                  ),
+                  _summaryText(
+                    'Checkout',
+                    '${checkOutDate.day}/${checkOutDate.month}/${checkOutDate.year}',
                   ),
                   _summaryText('Guests', '$guestCount'),
                   _summaryText('Room preference', roomType.label),
@@ -146,6 +152,9 @@ class RoomListPage extends StatelessWidget {
                                 'phone': phone,
                                 'reservationDate': Timestamp.fromDate(
                                   checkInDate,
+                                ),
+                                'checkoutDate': Timestamp.fromDate(
+                                  checkOutDate,
                                 ),
                                 'numberOfGuests': guestCount,
                                 'roomPreference': roomType.label,
