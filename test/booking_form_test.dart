@@ -93,7 +93,19 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+await tester.pumpAndSettle();
+
+final checkoutDatePicker = find.ancestor(
+  of: find.text('Select your checkout date'),
+  matching: find.byType(InkWell),
+);
+
+await tester.ensureVisible(checkoutDatePicker);
+await tester.tap(checkoutDatePicker);
+await tester.pumpAndSettle();
+
+await tester.tap(find.text('OK'));
+await tester.pumpAndSettle();
 
     final policy = find.text('I accept the hotel policy');
     await tester.ensureVisible(policy);

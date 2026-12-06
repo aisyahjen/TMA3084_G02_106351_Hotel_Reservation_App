@@ -1,18 +1,16 @@
-﻿
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lesson_08_widgets/room_list_page.dart';
 import 'package:lesson_08_widgets/room_type.dart';
 
 void main() {
-  Widget createRoomListPage({
-    bool breakfastIncluded = true,
-  }) {
+  Widget createRoomListPage({bool breakfastIncluded = true}) {
     return MaterialApp(
       home: RoomListPage(
         guestName: 'Aisyah',
         phone: '0123456789',
         checkInDate: DateTime(2026, 12, 1),
+        checkOutDate: DateTime(2026, 12, 3),
         guestCount: 2,
         roomType: RoomType.standard,
         breakfastIncluded: breakfastIncluded,
@@ -40,6 +38,7 @@ void main() {
     expect(find.text('Guest: Aisyah'), findsOneWidget);
     expect(find.text('Phone: 0123456789'), findsOneWidget);
     expect(find.text('Check-in: 1/12/2026'), findsOneWidget);
+    expect(find.text('Checkout: 3/12/2026'), findsOneWidget);
     expect(find.text('Guests: 2'), findsOneWidget);
     expect(find.text('Breakfast: Included'), findsOneWidget);
   });
@@ -94,9 +93,7 @@ void main() {
   testWidgets('Reservation summary shows breakfast is not included', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      createRoomListPage(breakfastIncluded: false),
-    );
+    await tester.pumpWidget(createRoomListPage(breakfastIncluded: false));
 
     expect(find.text('Breakfast: Not included'), findsOneWidget);
   });

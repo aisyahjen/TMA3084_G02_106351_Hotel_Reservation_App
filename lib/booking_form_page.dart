@@ -19,11 +19,13 @@ class _BookingFormPageState extends State<BookingFormPage> {
   final _phoneController = TextEditingController();
 
   DateTime? _checkInDate;
+  DateTime? _checkOutDate;
   int _guestCount = 2;
   RoomType _selectedRoom = RoomType.standard;
   bool _breakfastIncluded = false;
   bool _acceptedPolicy = false;
   bool _dateError = false;
+  bool _checkoutDateError = false;
   bool _policyError = false;
 
   @override
@@ -45,6 +47,36 @@ class _BookingFormPageState extends State<BookingFormPage> {
       setState(() {
         _checkInDate = selected;
         _dateError = false;
+
+        if (_checkOutDate != null && !_checkOutDate!.isAfter(selected)) {
+          _checkOutDate = null;
+        }
+
+        _checkoutDateError = false;
+      });
+    }
+  }
+
+  Future<void> _selectCheckOutDate() async {
+    if (_checkInDate == null) return;
+
+    final firstDate = _checkInDate!.add(const Duration(days: 1));
+    final lastDate = firstDate.add(const Duration(days: 365));
+
+    final selected = await showDatePicker(
+      context: context,
+      initialDate:
+          _checkOutDate != null && _checkOutDate!.isAfter(_checkInDate!)
+          ? _checkOutDate!
+          : firstDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
+    );
+
+    if (selected != null) {
+      setState(() {
+        _checkOutDate = selected;
+        _checkoutDateError = false;
       });
     }
   }
@@ -54,10 +86,16 @@ class _BookingFormPageState extends State<BookingFormPage> {
 
     setState(() {
       _dateError = _checkInDate == null;
+      _checkoutDateError =
+          _checkOutDate == null ||
+          (_checkInDate != null && !_checkOutDate!.isAfter(_checkInDate!));
       _policyError = !_acceptedPolicy;
     });
 
-    if (!valid || _checkInDate == null || !_acceptedPolicy) {
+    if (!valid ||
+        _checkInDate == null ||
+        _checkoutDateError ||
+        !_acceptedPolicy) {
       return;
     }
 
@@ -68,6 +106,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
           guestName: _nameController.text.trim(),
           phone: _phoneController.text.trim(),
           checkInDate: _checkInDate!,
+          checkOutDate: _checkOutDate!,
           guestCount: _guestCount,
           roomType: _selectedRoom,
           breakfastIncluded: _breakfastIncluded,
@@ -81,6 +120,10 @@ class _BookingFormPageState extends State<BookingFormPage> {
     final dateText = _checkInDate == null
         ? 'Select your check-in date'
         : '${_checkInDate!.day}/${_checkInDate!.month}/${_checkInDate!.year}';
+
+    final checkOutText = _checkOutDate == null
+        ? 'Select your checkout date'
+        : '${_checkOutDate!.day}/${_checkOutDate!.month}/${_checkOutDate!.year}';
 
     return Scaffold(
       backgroundColor: const Color(0xFFF4F1EC),
@@ -166,6 +209,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                   style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 14),
+
+                // Check-in date
                 InkWell(
                   onTap: _selectDate,
                   borderRadius: BorderRadius.circular(12),
@@ -181,6 +226,29 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           : null,
                     ),
                     child: Text(dateText),
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Checkout date
+                InkWell(
+                  onTap: _selectCheckOutDate,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'Checkout Date',
+                      prefixIcon: const Icon(Icons.event_available),
+                      border: const OutlineInputBorder(),
+                      filled: true,
+                      fillColor: Colors.white,
+                      errorText: _checkoutDateError
+                          ? 'Please select a valid checkout date'
+                          : null,
+                      helperText: _checkInDate == null
+                          ? 'Select check-in date first'
+                          : 'Must be after check-in date',
+                    ),
+                    child: Text(checkOutText),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -321,7 +389,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 16),
 
                 // Gemini AI button
@@ -354,7 +421,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 16),
 
                 // Hotel Map button
@@ -385,7 +451,6 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 24),
               ],
             ),
