@@ -3,6 +3,8 @@
 import 'room_type.dart';
 import 'validators.dart';
 import 'room_list_page.dart';
+import 'gemini_chat_page.dart';
+import 'map_page.dart';
 
 class BookingFormPage extends StatefulWidget {
   const BookingFormPage({super.key});
@@ -223,8 +225,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     color: _guestCount <= 2
                         ? const Color(0xFFF4F1EC)
                         : _guestCount <= 4
-                            ? const Color(0xFFE8C98B).withValues(alpha: 0.25)
-                            : const Color(0xFF183B35).withValues(alpha: 0.12),
+                        ? const Color(0xFFE8C98B).withValues(alpha: 0.25)
+                        : const Color(0xFF183B35).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Slider(
@@ -295,6 +297,8 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     ),
                   ),
                 const SizedBox(height: 20),
+
+                // Reserve a Room button
                 SizedBox(
                   width: double.infinity,
                   height: 54,
@@ -317,6 +321,71 @@ class _BookingFormPageState extends State<BookingFormPage> {
                     ),
                   ),
                 ),
+
+                const SizedBox(height: 16),
+
+                // Gemini AI button
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GeminiChatPage(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.auto_awesome),
+                    label: const Text(
+                      'Ask StayEase AI',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF183B35),
+                      side: const BorderSide(color: Color(0xFF183B35)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Hotel Map button
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const MapPage()),
+                      );
+                    },
+                    icon: const Icon(Icons.map_outlined),
+                    label: const Text(
+                      'View Hotel Map',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF183B35),
+                      side: const BorderSide(color: Color(0xFF183B35)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 24),
               ],
             ),
@@ -326,4 +395,3 @@ class _BookingFormPageState extends State<BookingFormPage> {
     );
   }
 }
-

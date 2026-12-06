@@ -1,4 +1,6 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import 'room_type.dart';
 
@@ -123,15 +125,56 @@ class RoomListPage extends StatelessWidget {
                         backgroundColor: const Color(0xFF183B35),
                         foregroundColor: Colors.white,
                       ),
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              '${room['name']} selected for $guestName',
+                      onPressed: () async {
+                        final user = FirebaseAuth.instance.currentUser;
+
+                        if (user == null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Please log in first.'),
                             ),
-                            behavior: SnackBarBehavior.floating,
-                          ),
-                        );
+                          );
+                          return;
+                        }
+
+                        try {
+                          await FirebaseFirestore.instance
+                              .collection('reservations')
+                              .add({
+                                'userId': user.uid,
+                                'guestName': guestName,
+                                'phone': phone,
+                                'reservationDate': Timestamp.fromDate(
+                                  checkInDate,
+                                ),
+                                'numberOfGuests': guestCount,
+                                'roomPreference': roomType.label,
+                                'breakfastIncluded': breakfastIncluded,
+                                'roomName': room['name'],
+                                'pricePerNight': room['price'],
+                                'status': 'pending',
+                                'createdAt': FieldValue.serverTimestamp(),
+                              });
+
+                          if (!context.mounted) return;
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                '${room['name']} selected! Reservation saved.',
+                              ),
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        } catch (e) {
+                          if (!context.mounted) return;
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Failed to save reservation: $e'),
+                            ),
+                          );
+                        }
                       },
                       child: const Text('Select This Room'),
                     ),

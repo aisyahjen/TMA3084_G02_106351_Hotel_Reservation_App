@@ -1,19 +1,34 @@
+
 name: lesson_08_widgets
 description: "TMA3084 Group 02, Lab 06 Lesson 08 Part 2: every widget example from slides 7 to 42, one runnable file per slide group."
 publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  # Flutter 3.38 ships with Dart 3.10. Slide 17 (RadioGroup) needs Flutter 3.35
-  # and slide 41 (SnackBar persist) needs Flutter 3.38.
+  # Flutter 3.38 ships with Dart 3.10.
+  # Slide 17 (RadioGroup) needs Flutter 3.35.
+  # Slide 41 (SnackBar persist) needs Flutter 3.38.
   sdk: ^3.10.0
 
 dependencies:
+  cloud_firestore: ^7.2.0
+  firebase_ai: ^5.2.0
+  firebase_app_check: ^0.5.2
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
+  flutter_map: ^8.4.0
+  geolocator: ^14.1.2
+  google_maps_flutter: ^2.20.1
+  latlong2: ^0.10.1
 
 dev_dependencies:
+  fake_cloud_firestore: ^4.5.0
   flutter_test:
+    sdk: flutter
+  geolocator_platform_interface: 4.4.1
+  integration_test:
     sdk: flutter
 
 flutter:

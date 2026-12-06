@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -35,4 +35,3 @@ jobs:
           name: coverage-report
           path: coverage/lcov.info
           if-no-files-found: error
-

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "21532967055",
+    "project_id": "stayease-hotel-reservation",
+    "storage_bucket": "stayease-hotel-reservation.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:21532967055:android:2c2dd341dfbbbe9df1b0fa",
+        "android_client_info": {
+          "package_name": "com.example.lesson_08_widgets"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5HEAIz8n2CxHyVbUWFYcdSybOwi5nzeo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
